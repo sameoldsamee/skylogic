@@ -30,35 +30,40 @@ const serviceData = {
   }
 };
 const dialog = document.querySelector('#service-dialog');
-document.querySelectorAll('[data-service]').forEach(button => button.addEventListener('click', () => {
-  const data = serviceData[button.dataset.service];
-  dialog.querySelector('#service-dialog-title').textContent = data.title;
-  dialog.querySelector('#service-description').textContent = data.description;
-  dialog.querySelector('#service-list').replaceChildren(...data.items.map(text => {
-    const li = document.createElement('li');
-    li.textContent = text;
-    return li;
+if (dialog) {
+  document.querySelectorAll('[data-service]').forEach(button => button.addEventListener('click', () => {
+    const data = serviceData[button.dataset.service];
+    dialog.querySelector('#service-dialog-title').textContent = data.title;
+    dialog.querySelector('#service-description').textContent = data.description;
+    dialog.querySelector('#service-list').replaceChildren(...data.items.map(text => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      return li;
+    }));
+    dialog.showModal();
   }));
-  dialog.showModal();
-}));
-dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
-dialog.querySelector('[data-close-link]').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  if (event.target !== dialog) return;
-  const r = dialog.getBoundingClientRect();
-  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
-});
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.querySelector('[data-close-link]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  });
+}
 
-// Copy email
-const copyStatus = document.querySelector('#copy-status');
-document.querySelector('#copy-email').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText('ahmedfayez@skylogicsys.com');
-    copyStatus.textContent = 'Email address copied.';
-  } catch {
-    copyStatus.textContent = 'Please select and copy the email address above.';
-  }
-});
+// Copy email (home page only)
+const copyButton = document.querySelector('#copy-email');
+if (copyButton) {
+  const copyStatus = document.querySelector('#copy-status');
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('ahmedfayez@skylogicsys.com');
+      copyStatus.textContent = 'Email address copied.';
+    } catch {
+      copyStatus.textContent = 'Please select and copy the email address above.';
+    }
+  });
+}
 
 // Footer year
 document.querySelector('#year').textContent = new Date().getFullYear();

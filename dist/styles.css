@@ -90,19 +90,37 @@ h3 { font-weight: 700; }
 .ticks li { padding-left: 30px; position: relative; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: .35em; width: 14px; height: 8px; border-left: 2.5px solid #000; border-bottom: 2.5px solid #000; transform: rotate(-45deg); }
 .badge { display: inline-block; border: 1.5px solid #000; border-radius: 999px; padding: 6px 14px; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 26px; }
-.dashboard { background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.10); overflow: hidden; }
-.dash-top { display: flex; justify-content: space-between; align-items: center; background: #000; color: #fff; padding: 16px 22px; }
-.dash-top span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #bbb; }
-.dash-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px 22px 8px; }
-.dash-metrics div { border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
-.dash-metrics span { display: block; font-size: 12px; color: var(--muted); }
-.dash-metrics strong { font-size: 1.8rem; }
-.dash-list { padding: 12px 22px 22px; font-size: 14px; }
-.dash-head { font-weight: 700; margin: 8px 0 6px; }
-.dash-list div { display: grid; grid-template-columns: 80px 1fr auto; padding: 10px 0; border-top: 1px solid var(--line); }
-.dash-list em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: #000; color: #fff; border-radius: 999px; padding: 3px 10px; }
-.dash-list em.pending { background: #fff; color: #000; border: 1px solid #000; }
 figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); font-style: italic; text-align: right; }
+
+/* StayLogic product page */
+.shot { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.10); background: #fff; }
+.shot img { display: block; width: 100%; height: auto; }
+.navigation a[aria-current]:not(.btn)::after { transform: scaleX(1); }
+.sl-hero { padding: 72px 0 48px; text-align: center; background: linear-gradient(var(--white) 62%, var(--soft) 62%); }
+.sl-logo { display: block; width: 300px; height: auto; margin: 0 auto 30px; }
+.sl-hero .badge { margin: 0; }
+.sl-hero h1 { max-width: 820px; margin: 20px auto 0; }
+.sl-hero .lead { max-width: 620px; margin: 22px auto 30px; }
+.sl-hero .actions { justify-content: center; }
+.sl-hero figure { margin-top: 54px; }
+.feature { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 84px); align-items: center; padding: 60px 0; border-top: 1px solid var(--line); }
+.rule + .feature { border-top: 0; padding-top: 24px; }
+.feature.flip { grid-template-columns: 1.15fr .85fr; }
+.feature.flip .feature-copy { order: 2; }
+.feature h3 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -.01em; margin: 12px 0; }
+.feature-copy > p:not(.eyebrow) { color: var(--text); font-size: 1.05rem; }
+.feature .ticks { margin-bottom: 0; }
+.also { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; border-top: 1.5px solid var(--black); padding-top: 28px; margin-top: 30px; }
+.also p { color: var(--text); margin-top: 6px; }
+.steps.steps-light li { border-color: var(--black); }
+.steps.steps-light b { color: var(--muted); }
+.steps.steps-light p { color: var(--text); }
+.demo-card { background: #fff; }
+.demo-card .lead { margin-top: 0; }
+.demo-contact { display: grid; align-content: center; gap: 6px; padding: 48px; }
+.demo-contact span { color: #bdbdbd; font-size: 13px; }
+.demo-contact a { font-weight: 700; margin-bottom: 14px; overflow-wrap: anywhere; }
+.demo-contact a:hover { text-decoration: underline; }
 
 /* Process */
 .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
@@ -159,11 +177,17 @@ dialog > p:not(.eyebrow) { color: var(--text); }
   .service-grid, .steps, .values { grid-template-columns: 1fr; }
   .service, .service:first-child, .service:last-child { padding: 30px 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .product-inner, .about-inner, .card { grid-template-columns: 1fr; }
+  .feature, .feature.flip { grid-template-columns: 1fr; padding: 44px 0; }
+  .feature.flip .feature-copy { order: 0; }
+  .also { grid-template-columns: 1fr 1fr; }
+  .sl-logo { width: 230px; }
+  .footer-inner nav { flex-wrap: wrap; justify-content: center; gap: 12px 20px; }
   .card-panel { order: -1; padding: 40px 24px; }
   .footer-inner { flex-direction: column; text-align: center; }
 }
 @media (max-width: 480px) {
   .actions .btn { width: 100%; }
   dialog { padding: 36px 24px; }
-  .dash-list div { grid-template-columns: 64px 1fr auto; font-size: 13px; }
+  .also { grid-template-columns: 1fr; }
+  .demo-contact { padding: 32px; }
 }
