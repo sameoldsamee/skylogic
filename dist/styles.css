@@ -165,7 +165,10 @@ dialog > p:not(.eyebrow) { color: var(--text); }
 .demo-form input { width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #9a9a9a; border-radius: 4px; font: inherit; font-size: 16px; font-weight: 400; background: #fff; color: #000; }
 .demo-form input:focus-visible { outline: 3px solid #000; outline-offset: 1px; }
 .demo-form .actions .btn { flex: 1 1 160px; }
-.demo-form .copy-status { margin-top: 0; }
+.demo-form[hidden] { display: none; }
+.demo-form .demo-trap { position: absolute; left: -9999px; }
+.btn:disabled { opacity: .6; cursor: default; }
+.demo-status { min-height: 1.5em; margin-top: 16px; outline: none; }
 
 /* Scroll reveal */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }

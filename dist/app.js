@@ -65,11 +65,12 @@ if (copyButton) {
   });
 }
 
-// Demo request: a mailto link opens a blank tab when no email app is set up,
-// so write the message here and let the visitor copy it as well.
+// Demo request form: sent straight to our mailbox by the StayLogic server.
+// Without JavaScript the buttons stay ordinary email links.
 const demoLinks = document.querySelectorAll('[data-demo]');
 if (demoLinks.length && 'HTMLDialogElement' in window) {
   const email = 'ahmedfayez@skylogicsys.com';
+  const endpoint = 'https://staylogic.skylogicsys.com/public/api/demo-requests/';
   const demo = document.createElement('dialog');
   demo.id = 'demo-dialog';
   demo.setAttribute('aria-labelledby', 'demo-dialog-title');
@@ -82,43 +83,44 @@ if (demoLinks.length && 'HTMLDialogElement' in window) {
       <label>Hotel name<input name="hotel" autocomplete="organization" maxlength="120" required></label>
       <label>Number of rooms<input name="rooms" type="number" inputmode="numeric" min="1" max="5000" required></label>
       <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
-      <div class="actions">
-        <a class="btn" data-send="mailto">Send email</a>
-        <button class="btn btn-outline" type="button" data-copy>Copy message</button>
-      </div>
-      <p class="copy-status" role="status" aria-live="polite"></p>
-    </form>`;
+      <label>Email (optional)<input name="email" type="email" autocomplete="email" maxlength="254"></label>
+      <label class="demo-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="actions"><button class="btn" type="submit">Send request</button></div>
+    </form>
+    <p class="demo-status" role="status" aria-live="polite" tabindex="-1"></p>`;
   document.body.append(demo);
   const form = demo.querySelector('form');
-  const status = demo.querySelector('.copy-status');
-  const message = () => {
-    const value = name => form.elements[name].value.trim();
-    return ['Hello, I would like a StayLogic demo.', '', `Name: ${value('name')}`, `Hotel: ${value('hotel')}`, `Rooms: ${value('rooms')}`, `Phone: ${value('phone')}`].join('\n');
-  };
-  const updateLinks = () => {
-    const body = encodeURIComponent(message());
-    const subject = encodeURIComponent('StayLogic demo request');
-    demo.querySelector('[data-send="mailto"]').href = `mailto:${email}?subject=${subject}&body=${body}`;
-  };
-  form.addEventListener('input', updateLinks);
-  form.addEventListener('submit', event => event.preventDefault());
-  updateLinks();
-  demo.querySelectorAll('[data-send]').forEach(link => link.addEventListener('click', event => {
-    if (!form.reportValidity()) { event.preventDefault(); return; }
-    status.textContent = `Press send in your email app. If it did not open, use Copy message and email it to ${email}.`;
-  }));
-  demo.querySelector('[data-copy]').addEventListener('click', async () => {
-    if (!form.reportValidity()) return;
+  const button = form.querySelector('[type="submit"]');
+  const status = demo.querySelector('.demo-status');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.textContent = '';
     try {
-      await navigator.clipboard.writeText(message());
-      status.textContent = `Copied. Send it to ${email}.`;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        credentials: 'omit',
+        signal: AbortSignal.timeout(30000)
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      form.reset();
+      form.hidden = true;
+      status.textContent = 'Thank you. Your request has been sent, and we will contact you soon.';
+      status.focus();
     } catch {
-      status.textContent = `Could not copy. Please email ${email}.`;
+      status.textContent = `Your request could not be sent. Please try again, or email ${email}.`;
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send request';
     }
   });
   demo.querySelector('[data-close]').addEventListener('click', () => demo.close());
   demoLinks.forEach(link => link.addEventListener('click', event => {
     event.preventDefault();
+    form.hidden = false;
     status.textContent = '';
     demo.showModal();
   }));
