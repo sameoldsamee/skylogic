@@ -66,7 +66,7 @@ if (copyButton) {
 }
 
 // Demo request: a mailto link opens a blank tab when no email app is set up,
-// so write the message here and let the visitor choose how to send it.
+// so write the message here and let the visitor copy it as well.
 const demoLinks = document.querySelectorAll('[data-demo]');
 if (demoLinks.length && 'HTMLDialogElement' in window) {
   const email = 'ahmedfayez@skylogicsys.com';
@@ -82,12 +82,10 @@ if (demoLinks.length && 'HTMLDialogElement' in window) {
       <label>Hotel name<input name="hotel" autocomplete="organization" maxlength="120" required></label>
       <label>Number of rooms<input name="rooms" type="number" inputmode="numeric" min="1" max="5000" required></label>
       <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
-      <p class="demo-send">Send it by email</p>
       <div class="actions">
-        <a class="btn" data-send="gmail" target="_blank" rel="noopener">Gmail</a>
-        <a class="btn btn-outline" data-send="mailto">Email app</a>
+        <a class="btn" data-send="mailto">Send email</a>
+        <button class="btn btn-outline" type="button" data-copy>Copy message</button>
       </div>
-      <p class="demo-other"><button type="button" data-copy>Copy message</button></p>
       <p class="copy-status" role="status" aria-live="polite"></p>
     </form>`;
   document.body.append(demo);
@@ -100,7 +98,6 @@ if (demoLinks.length && 'HTMLDialogElement' in window) {
   const updateLinks = () => {
     const body = encodeURIComponent(message());
     const subject = encodeURIComponent('StayLogic demo request');
-    demo.querySelector('[data-send="gmail"]').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`;
     demo.querySelector('[data-send="mailto"]').href = `mailto:${email}?subject=${subject}&body=${body}`;
   };
   form.addEventListener('input', updateLinks);
@@ -108,7 +105,7 @@ if (demoLinks.length && 'HTMLDialogElement' in window) {
   updateLinks();
   demo.querySelectorAll('[data-send]').forEach(link => link.addEventListener('click', event => {
     if (!form.reportValidity()) { event.preventDefault(); return; }
-    status.textContent = `Press send in the window that opens. If nothing opens, copy the message and email it to ${email}.`;
+    status.textContent = `Press send in your email app. If it did not open, use Copy message and email it to ${email}.`;
   }));
   demo.querySelector('[data-copy]').addEventListener('click', async () => {
     if (!form.reportValidity()) return;
