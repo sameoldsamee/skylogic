@@ -159,6 +159,17 @@ dialog::backdrop { background: rgba(0,0,0,.55); }
 dialog > p:not(.eyebrow) { color: var(--text); }
 .close-button { position: absolute; right: 16px; top: 16px; background: none; border: 0; padding: 6px; }
 
+/* Demo request form */
+.demo-form { display: grid; gap: 14px; margin-top: 24px; }
+.demo-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; }
+.demo-form input { width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #9a9a9a; border-radius: 4px; font: inherit; font-size: 16px; font-weight: 400; background: #fff; color: #000; }
+.demo-form input:focus-visible { outline: 3px solid #000; outline-offset: 1px; }
+.demo-send { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.demo-form .actions .btn { flex: 1 1 160px; }
+.demo-other { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+.demo-other button { background: none; border: 0; padding: 4px 0; color: inherit; text-decoration: underline; }
+.demo-form .copy-status { margin-top: 0; }
+
 /* Scroll reveal */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
