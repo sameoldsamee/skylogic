@@ -65,9 +65,9 @@ h3 { font-weight: 700; }
 .menu-button { display: none; background: none; border: 0; padding: 8px; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: 1.55fr 1fr; min-height: min(78vh, 620px); }
-.hero-copy { align-self: center; padding: 80px 60px 80px max(var(--pad), calc((100vw - 1280px) / 2 + var(--pad))); }
-.hero-panel { background: var(--black); display: grid; place-items: center; padding: 60px 24px; }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; max-width: 1280px; margin-inline: auto; padding: clamp(48px, 7vw, 88px) var(--pad) 0; }
+.hero-copy { padding-block: 24px; }
+.hero-panel { background: var(--black); display: grid; place-items: center; padding: 60px 24px; min-height: clamp(340px, 34vw, 460px); }
 
 /* Sections */
 .section { padding-block: clamp(64px, 9vw, 110px); }
@@ -183,8 +183,9 @@ dialog > p:not(.eyebrow) { color: var(--text); }
   .navigation.is-open { display: flex; }
   .navigation a:not(.btn) { padding: 16px 0; border-bottom: 1px solid var(--line); }
   .navigation .btn { margin-top: 16px; }
-  .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero-copy { padding: 56px var(--pad); }
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; }
+  .hero-copy { padding-block: 0; }
+  .hero-panel { min-height: 240px; }
   .service-grid, .steps, .values { grid-template-columns: 1fr; }
   .service, .service:first-child, .service:last-child { padding: 30px 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .product-inner, .about-inner, .card { grid-template-columns: 1fr; }
